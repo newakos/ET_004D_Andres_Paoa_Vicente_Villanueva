@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="mer normalizado" id="8F4B8EA0-DF58-1631-1BF5-C03B19530090" version="3.5">
+<createdBy>CEO</createdBy>
+<createdTime>2026-12-09 11:22:46 UTC</createdTime>
+<ownerDesignName>mer normalizado</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>8F4B8EA0-DF58-1631-1BF5-C03B19530090</designId>
+</OSDM_Design>
