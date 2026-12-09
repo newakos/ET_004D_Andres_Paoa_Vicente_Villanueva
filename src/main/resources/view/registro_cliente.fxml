@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="220.0" prefWidth="420.0" stylesheets="@hoja.css"  xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ControllerSecundario">
+    <children>
+        <Label layoutX="20.0" layoutY="15.0" text="Registrar cliente nuevo" />
+
+        <GridPane hgap="10.0" layoutX="20.0" layoutY="45.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="80.0" prefWidth="80.0" />
+                <ColumnConstraints minWidth="280.0" prefWidth="280.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Nombre" GridPane.rowIndex="0" />
+                <TextField fx:id="txtNombre" promptText="Ej: Vicente Andres" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Correo" GridPane.rowIndex="1" />
+                <TextField fx:id="txtCorreo" promptText="correo@duocuc.cl" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            </children>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+
+        <HBox layoutX="150.0" layoutY="160.0" spacing="10.0">
+            <children>
+                <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#guardar" text="Guardar" />
+                <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

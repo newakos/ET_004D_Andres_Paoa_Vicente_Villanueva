@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="320.0" prefWidth="420.0" stylesheets="@hoja.css"  xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.EditarSolicitudController">
+    <children>
+        <GridPane layoutX="20.0" layoutY="20.0" hgap="10.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130.0" prefWidth="130.0" />
+                <ColumnConstraints minWidth="260.0" prefWidth="260.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints minHeight="80.0" prefHeight="80.0" />
+            </rowConstraints>
+            <children>
+                <Label text="Código" GridPane.rowIndex="0" />
+                <TextField fx:id="txtCodigo" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Referencia cliente" GridPane.rowIndex="1" />
+                <TextField fx:id="txtReferencia" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Cantidad de sectores" GridPane.rowIndex="2" />
+                <TextField fx:id="txtCantidadSectores" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Estado" GridPane.rowIndex="3" />
+                <TextField fx:id="txtEstado" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="Descripción" GridPane.rowIndex="4" />
+                <TextArea fx:id="txtDescripcion" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            </children>
+        </GridPane>
+
+        <HBox layoutX="200.0" layoutY="270.0" spacing="10.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#guardar" text="Guardar" />
+                <Button mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

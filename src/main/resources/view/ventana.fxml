@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="500.0" prefWidth="900.0" stylesheets="@hoja.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
+    <children>
+        <SplitPane dividerPositions="0.5" prefHeight="500.0" prefWidth="900.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <items>
+                <AnchorPane minHeight="0.0" minWidth="0.0">
+                    <children>
+                        <TableView fx:id="tablaOrdenes" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                            <columns>
+                                <TableColumn prefWidth="71.4" text="CÓDIGO" />
+                                <TableColumn prefWidth="110.2" text="TIPO" />
+                                <TableColumn prefWidth="130.0" text="ENTIDAD RELACIONADA" />
+                                <TableColumn prefWidth="90.0" text="ESTADO" />
+                                <TableColumn prefWidth="140.0" text="VALOR CALCULADO" />
+                            </columns>
+                        </TableView>
+                        <TextField fx:id="txtBuscar" prefWidth="300.0" promptText="Buscar por código o entidad relacionada" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="10.0" />
+                        <HBox spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0">
+                            <children>
+                                <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editarSolicitud" text="Editar" />
+                                <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#eliminarSolicitud" text="Eliminar" />
+                            </children>
+                        </HBox>
+                    </children>
+                </AnchorPane>
+
+                <AnchorPane minHeight="0.0" minWidth="0.0">
+                    <children>
+                        <HBox layoutX="20.0" layoutY="15.0" spacing="10.0">
+                            <children>
+                                <Button mnemonicParsing="false" onAction="#abrirNuevoPerfil" text="Nuevo perfil" />
+                                <ComboBox fx:id="cmbPerfilExistente" prefWidth="220.0" promptText="Seleccionar perfil existente" />
+                            </children>
+                        </HBox>
+
+                        <RadioButton fx:id="rbPintura" layoutX="20.0" layoutY="65.0" mnemonicParsing="false" text="Pintura" />
+                        <RadioButton fx:id="rbVinilo" layoutX="220.0" layoutY="65.0" mnemonicParsing="false" text="Vinilo" />
+
+                        <GridPane hgap="10.0" layoutX="20.0" layoutY="105.0" prefWidth="170.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="80.0" prefWidth="80.0" />
+                                <ColumnConstraints minWidth="90.0" prefWidth="90.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="M2" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtM2" promptText="1-500" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Superficie" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbSuperficie" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+
+                        <GridPane hgap="10.0" layoutX="220.0" layoutY="105.0" prefWidth="180.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="80.0" prefWidth="80.0" />
+                                <ColumnConstraints minWidth="90.0" prefWidth="100.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Material" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cmbMaterial" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Acabado" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbAcabado" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+
+                        <Label layoutX="20.0" layoutY="200.0" text="Descripción" />
+                        <TextArea fx:id="txtDescripcion" layoutX="20.0" layoutY="220.0" prefHeight="80.0" prefWidth="380.0" />
+
+                        <Label layoutX="20.0" layoutY="320.0" text="Valor calculado" />
+                        <TextField fx:id="txtValor" editable="false" layoutX="120.0" layoutY="315.0" prefWidth="150.0" />
+
+                        <Button fx:id="btnCalcular" layoutX="20.0" layoutY="360.0" mnemonicParsing="false" onAction="#calcular" text="Buscar" />
+                        <Button fx:id="btnGuardarSolicitud" layoutX="100.0" layoutY="360.0" mnemonicParsing="false" onAction="#guardarSolicitud" text="Guardar solicitud" />
+                        <Button fx:id="btnLimpiar" layoutX="230.0" layoutY="360.0" mnemonicParsing="false" onAction="#limpiar" text="Limpiar" />
+                    </children>
+                </AnchorPane>
+            </items>
+        </SplitPane>
+    </children>
+</AnchorPane>
