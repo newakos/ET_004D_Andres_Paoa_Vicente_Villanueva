@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="560.0" prefWidth="920.0" stylesheets="@hoja.css"
+            xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.MainController">
+
+    <top>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="header-bar">
+                <VBox>
+                    <Label styleClass="title-label" text="ArteMuro" />
+                    <Label styleClass="subtitle-label" text="Sistema de Gestión de Solicitudes de Decoración Mural" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#abrirNuevaSolicitud" styleClass="btn-primary" text="+ Nueva Solicitud" />
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <padding>
+                    <Insets bottom="10.0" left="18.0" right="18.0" top="12.0" />
+                </padding>
+                <Label text="Buscar:" />
+                <TextField fx:id="txtBuscar" prefWidth="340.0" promptText="Buscar en tiempo real por código o cliente..." />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#verResumen" text="Ver Resumen" />
+                <Button onAction="#editarSolicitud" text="Editar" />
+                <Button onAction="#eliminarSolicitud" styleClass="btn-danger" text="Eliminar" />
+                <Button onAction="#recargarDatos" styleClass="btn-secondary" text="Actualizar" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox>
+            <padding>
+                <Insets bottom="10.0" left="18.0" right="18.0" top="0.0" />
+            </padding>
+            <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="110.0" text="CÓDIGO" />
+                    <TableColumn fx:id="colTipo" prefWidth="110.0" text="TIPO" />
+                    <TableColumn fx:id="colCliente" prefWidth="280.0" text="ENTIDAD RELACIONADA" />
+                    <TableColumn fx:id="colEstado" prefWidth="140.0" text="ESTADO" />
+                    <TableColumn fx:id="colValor" prefWidth="160.0" text="VALOR CALCULADO" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="14.0" styleClass="footer-bar">
+            <Label fx:id="lblTotalSolicitudes" styleClass="summary-badge" text="Total solicitudes: 0" />
+            <Label fx:id="lblSumaValores" styleClass="summary-badge-accent" text="Suma total: $0" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

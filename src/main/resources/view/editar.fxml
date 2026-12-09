@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="540.0" prefWidth="540.0" spacing="12.0" stylesheets="@hoja.css"
+      xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.EditarSolicitudController">
+    <padding>
+        <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+    </padding>
+
+    <Label styleClass="section-title" text="Editar Solicitud" />
+
+    <GridPane hgap="10.0" vgap="10.0" styleClass="card-pane">
+        <columnConstraints>
+            <ColumnConstraints minWidth="135.0" prefWidth="135.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+
+        <Label text="Código:" GridPane.rowIndex="0" />
+        <TextField fx:id="txtCodigo" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Tipo:" GridPane.rowIndex="1" />
+        <TextField fx:id="txtTipo" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Cliente:" GridPane.rowIndex="2" />
+        <ComboBox fx:id="cmbCliente" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Cantidad de sectores:" GridPane.rowIndex="3" />
+        <TextField fx:id="txtCantidadSectores" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Estado:" GridPane.rowIndex="4" />
+        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+    </GridPane>
+
+    <HBox spacing="12.0">
+        <VBox spacing="8.0" styleClass="card-pane" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Pintura" />
+            <Label text="Metros cuadrados:" />
+            <TextField fx:id="txtM2" />
+            <Label text="Superficie:" />
+            <ComboBox fx:id="cmbSuperficie" maxWidth="Infinity" />
+        </VBox>
+
+        <VBox spacing="8.0" styleClass="card-pane" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Vinilo" />
+            <Label text="Material:" />
+            <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" />
+            <Label text="Acabado:" />
+            <ComboBox fx:id="cmbAcabado" maxWidth="Infinity" />
+        </VBox>
+    </HBox>
+
+    <VBox spacing="6.0">
+        <Label text="Descripción:" />
+        <TextArea fx:id="txtDescripcion" prefHeight="65.0" wrapText="true" />
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="calculado:" />
+        <TextField fx:id="txtValor" editable="false" prefWidth="130.0" />
+        <Button onAction="#calcular" styleClass="btn-secondary" text="Recalcular" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#guardar" styleClass="btn-primary" text="Guardar cambios" />
+        <Button onAction="#cancelar" styleClass="btn-danger" text="Cancelar" />
+    </HBox>
+</VBox>

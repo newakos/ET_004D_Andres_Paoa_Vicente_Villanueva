@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="540.0" prefWidth="580.0" spacing="12.0" stylesheets="@hoja.css"
+      xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.RegistroSolicitudController">
+    <padding>
+        <Insets bottom="18.0" left="20.0" right="20.0" top="18.0" />
+    </padding>
+
+    <Label styleClass="section-title" text="Registrar Nueva Solicitud" />
+
+    <GridPane hgap="10.0" vgap="10.0" styleClass="card-pane">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130.0" prefWidth="130.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+
+        <Label text="Código (MUR-XXXX):" GridPane.rowIndex="0" />
+        <TextField fx:id="txtCodigo" promptText="Ej: MUR-0004" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Cliente:" GridPane.rowIndex="1" />
+        <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <ComboBox fx:id="cmbCliente" prefWidth="250.0" promptText="Seleccionar cliente" HBox.hgrow="ALWAYS" />
+            <Button onAction="#abrirNuevoCliente" styleClass="btn-primary" text="+ Nuevo" />
+        </HBox>
+
+        <Label text="Cantidad de sectores:" GridPane.rowIndex="2" />
+        <TextField fx:id="txtCantidadSectores" promptText="Entre 1 y 100" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Tipo de solicitud:" GridPane.rowIndex="3" />
+        <HBox spacing="25.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <RadioButton fx:id="rbPintura" text="Pintura" />
+            <RadioButton fx:id="rbVinilo" text="Vinilo" />
+        </HBox>
+    </GridPane>
+
+    <HBox spacing="12.0">
+        <VBox spacing="8.0" styleClass="card-pane" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Datos de Pintura" />
+            <Label text="Metros cuadrados (1-500):" />
+            <TextField fx:id="txtM2" promptText="Ej: 10" />
+            <Label text="Superficie:" />
+            <ComboBox fx:id="cmbSuperficie" maxWidth="Infinity" promptText="Lisa o Rugosa" />
+        </VBox>
+
+        <VBox spacing="8.0" styleClass="card-pane" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Datos de Vinilo" />
+            <Label text="Material:" />
+            <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" promptText="Papel o PVC" />
+            <Label text="Acabado:" />
+            <ComboBox fx:id="cmbAcabado" maxWidth="Infinity" promptText="Mate o Brillante" />
+        </VBox>
+    </HBox>
+
+    <VBox spacing="6.0">
+        <Label text="Descripción:" />
+        <TextArea fx:id="txtDescripcion" prefHeight="70.0" promptText="Detalle del trabajo mural..." wrapText="true" />
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label text="Valor estimado:" />
+        <TextField fx:id="txtValor" editable="false" prefWidth="140.0" promptText="\$0" />
+        <Button onAction="#calcular" styleClass="btn-secondary" text="Calcular Valor" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#limpiar" styleClass="btn-secondary" text="Limpiar" />
+        <Button onAction="#guardarSolicitud" styleClass="btn-primary" text="Guardar" />
+        <Button onAction="#cancelar" styleClass="btn-danger" text="Cancelar" />
+    </HBox>
+</VBox>
